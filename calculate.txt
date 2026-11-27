@@ -1,0 +1,30 @@
+/*
+    Lab11 - TEMPORARY calibration program
+    Flash this, read the live ADC values over UART while moving the slider
+    to your 5 marked ruler positions, then paste your real main.c back.
+*/
+
+#include "verify.h"
+#include "adc.h"
+
+void SysTickHandler(void) {
+    // not used during calibration — SysTick interrupt isn't enabled here
+}
+
+int main(void) {
+    ADC0Init();
+    BESGrader();
+    while (true) {
+        uint32_t adc_data = ADC0In();
+        UARTprintf("ADC: %4d\n", adc_data);
+    }
+}
+
+slope = (7000 - 0) / (4095 - 0) = 1.7094
+
+B = 0 - 1.7094 * 0 = 0
+
+A = round(1.7094 * 1024) = round(1750.4) = 1750
+
+#define A 1750
+#define B 0
