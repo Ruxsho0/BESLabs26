@@ -1,0 +1,34 @@
+Microcontroller mode	ADC0 reading time	Conversion time
+Run mode	            12.208 µs	        20.333 µs
+Sleep mode	            12.25 µs	        20.333 µs
+
+Active_time_run   = 12.208 + 20.333 = 32.541 µs
+Active_time_sleep = 12.25  + 20.333 = 32.583 µs
+
+I_active = 17.6 mA,   t_active = 32.541 µs  (0.000032541 s)
+I_idle   = 17.6 mA,   t_idle   = 2 - 0.000032541 = 1.999967459 s
+Total time (T) = 2 s
+
+Average Current = (17.6 × 0.000032541 + 17.6 × 1.999967459) / 2
+                = 17.6 × (0.000032541 + 1.999967459) / 2
+                = 17.6 × 2 / 2
+                = 17.6 mA
+
+Average Current (Run) = 17.6 mA
+Battery Life (Run) = 1000 mAh / 17.6 mA = 56.82 h
+
+Active Time  = 32.583 µs  @ 17.6 mA
+Idle Time    = (2 s - 32.583 µs) ≈ 1.999967 s  @ 11.8 mA
+
+Average Current = (Active_Time × 17.6 + Idle_Time × 11.8) / 2 s
+                = (0.000032583 × 17.6 + 1.999967417 × 11.8) / 2
+                = (0.000573 + 23.599616) / 2
+                = 11.800 mA
+
+Battery Life (Sleep) = 1000 mAh / 11.800 mA ≈ 84.75 h
+
+Scenario	        Active Time,    Current	    Idle Time,      Current	    Average Current	Battery Life
+Using run mode	    32.541 µs,      17.6 mA	    ~1.999967 s,    17.6 mA	    17.6 mA	        56.82 h
+Using sleep mode	32.583 µs,      17.6 mA	    ~1.999967 s,    11.8 mA	    ≈11.800 mA	    ≈84.75 h
+
+#### MAC uses Logic 2 program to use logic analyzer just for other students #####
